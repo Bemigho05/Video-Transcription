@@ -1,0 +1,48 @@
+
+<!-- templates/results.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcription Results</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-lg w-full text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Transcription Complete!</h1>
+        {% if error %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                <span class="block sm:inline">Error: {{ error }}</span>
+            </div>
+        {% else %}
+            <p class="text-gray-600 mb-8">
+                Your video has been transcribed and the following files are ready for download.
+            </p>
+            <div class="space-y-4">
+                <a href="{{ url_for('download_file', filename=results.txt) }}" class="block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-md shadow-md transition-colors duration-200">
+                    Download Plain Text (.txt)
+                </a>
+                <a href="{{ url_for('download_file', filename=results.srt) }}" class="block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-md shadow-md transition-colors duration-200">
+                    Download SubRip (.srt)
+                </a>
+                {% if results.video %}
+                    <a href="{{ url_for('download_file', filename=results.video) }}" class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-md shadow-md transition-colors duration-200">
+                        Download Subtitled Video (.mp4)
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+        <div class="mt-8">
+            <a href="{{ url_for('index') }}" class="text-blue-600 hover:underline">
+                Go back and transcribe another video
+            </a>
+        </div>
+    </div>
+</body>
+</html>
